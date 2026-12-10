@@ -7,6 +7,18 @@ export function formatCents(cents: number): string {
 }
 
 /**
+ * Read a price typed as text (e.g. "12.50", "-3.07") into whole cents. Only spaces at the start and end are
+ * removed; anything outside an optional minus, digits and an optional dot with one or two digits is refused.
+ */
+export function parseCents(text: string): number {
+  if (typeof text !== "string") throw new RangeError("invalid amount");
+  const match = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(text.replace(/^ +| +$/g, ""));
+  if (!match) throw new RangeError("invalid amount");
+  const cents = Number(match[2]) * 100 + Number((match[3] ?? "").padEnd(2, "0"));
+  return match[1] === "-" && cents !== 0 ? -cents : cents;
+}
+
+/**
  * Split `totalCents` into `parts` shares that add up to the total exactly and differ from each other by
  * at most one cent (so nobody is asked to carry a bigger share than anyone else by more than a cent).
  */
