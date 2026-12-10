@@ -18,7 +18,7 @@ export class Cart {
 
   add(line: CartLine): void {
     if (!Number.isInteger(line.quantity) || line.quantity < 1) throw new RangeError("quantity must be a positive integer");
-    const existing = this.items.find((l) => l.sku === line.sku);
+    const existing = this.items.find((l) => l.sku === line.sku && l.variant === line.variant);
     if (existing) {
       existing.quantity += line.quantity;
       existing.unitCents = line.unitCents;
